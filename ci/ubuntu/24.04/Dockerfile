@@ -1,4 +1,4 @@
-FROM ubuntu:22.04
+FROM ubuntu:24.04
 
 RUN mkdir -p /opt/built
 
@@ -8,15 +8,15 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get -y update
 RUN apt-get -y upgrade --no-install-recommends
 
-# Copy and install packages from the latest opentestpoint build
-WORKDIR /opt
-RUN mkdir -p dependencies
-COPY --from=gcr.io/automated-builds-303920/ubuntu22.04.opentestpoint /opt/built/* dependencies/
-RUN dpkg -i dependencies/*; apt-get -y -f install
+
+
+
+
+
 
 # Build tools
 RUN apt-get -y install git gcc g++ autoconf automake libtool dh-python debhelper pkg-config python3-setuptools \
-                       protobuf-compiler libprotobuf-dev
+                       protobuf-compiler libprotobuf-dev python3-dev
 
 RUN git clone https://github.com/adjacentlink/openstatistic -b develop
 

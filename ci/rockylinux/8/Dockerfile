@@ -5,16 +5,16 @@ RUN mkdir -p /opt/built
 RUN dnf -y update
 RUN dnf -y install epel-release dnf-plugins-core
 RUN dnf config-manager --set-enabled powertools
+RUN dnf clean all
 
 
-# Copy and install packages from the latest opentestpoint build
-WORKDIR /opt
-RUN mkdir -p dependencies
-COPY --from=gcr.io/automated-builds-303920/rockylinux8.opentestpoint /opt/built/* dependencies/
-RUN dnf -y install dependencies/*\.rpm
+
+
+
+
 
 # Build tools
-RUN dnf -y install git gcc-c++ make autoconf automake libtool rpm-build
+RUN dnf -y install git gcc-c++ make autoconf automake libtool rpm-build python3-setuptools python3-devel protobuf-devel
 
 RUN git clone https://github.com/adjacentlink/openstatistic -b develop
 
